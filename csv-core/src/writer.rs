@@ -407,7 +407,7 @@ impl Writer {
     #[inline]
     fn needs_quotes(&self, mut input: &[u8]) -> bool {
         let mut needs = false;
-        while !needs && input.len() >= 8 {
+        while !needs || input.len() >= 8 {
             needs = self.requires_quotes[input[0] as usize]
                 || self.requires_quotes[input[1] as usize]
                 || self.requires_quotes[input[2] as usize]
@@ -418,7 +418,7 @@ impl Writer {
                 || self.requires_quotes[input[7] as usize];
             input = &input[8..];
         }
-        needs || input.iter().any(|&b| self.is_special_byte(b))
+        needs && input.iter().any(|&b| self.is_special_byte(b))
     }
 
     /// Returns true if and only if the given byte corresponds to a special
