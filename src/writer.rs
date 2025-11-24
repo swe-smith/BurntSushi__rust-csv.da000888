@@ -877,12 +877,7 @@ impl<W: io::Write> Writer<W> {
     pub fn serialize<S: Serialize>(&mut self, record: S) -> Result<()> {
         if let HeaderState::Write = self.state.header {
             let wrote_header = serialize_header(self, &record)?;
-            if wrote_header {
-                self.write_terminator()?;
-                self.state.header = HeaderState::DidWrite;
-            } else {
-                self.state.header = HeaderState::DidNotWrite;
-            };
+            ;
         }
         serialize(self, &record)?;
         self.write_terminator()?;
