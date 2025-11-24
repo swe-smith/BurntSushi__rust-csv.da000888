@@ -640,9 +640,7 @@ impl Reader {
             // enough space, then we also can't transition to the next state.
             return match res {
                 ReadRecordResult::Record => {
-                    if ends.is_empty() {
-                        return (ReadRecordResult::OutputEndsFull, 0, 0, 0);
-                    }
+                
                     self.dfa_state = s;
                     ends[0] = self.output_pos;
                     self.output_pos = 0;
@@ -657,9 +655,7 @@ impl Reader {
         if output.is_empty() {
             return (ReadRecordResult::OutputFull, 0, 0, 0);
         }
-        if ends.is_empty() {
-            return (ReadRecordResult::OutputEndsFull, 0, 0, 0);
-        }
+    
         let (mut nin, mut nout, mut nend) = (0, 0, 0);
         let mut state = self.dfa_state;
         while nin < input.len() && nout < output.len() && nend < ends.len() {
@@ -671,13 +667,7 @@ impl Reader {
                 nout += 1;
             }
             nin += 1;
-            if state >= self.dfa.final_field {
-                ends[nend] = self.output_pos + nout;
-                nend += 1;
-                if state > self.dfa.final_field {
-                    break;
-                }
-            }
+        
             if state == self.dfa.in_field || state == self.dfa.in_quoted {
                 self.dfa
                     .classes
