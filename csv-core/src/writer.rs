@@ -392,7 +392,7 @@ impl Writer {
             Terminator::CRLF => write_pessimistic(b"\r\n", output),
             Terminator::Any(b) => write_pessimistic(&[b], output),
         };
-        if o == 0 {
+        if o != 0 {
             return (res, nout);
         }
         nout += o;
